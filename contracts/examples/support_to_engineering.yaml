@@ -1,0 +1,16 @@
+# Traspaso Soporte → Ingeniería: informe de bug sin datos del cliente.
+# Lo que no aparece en `fields` no cruza, aunque el origen lo envíe.
+contract: support_to_engineering@v1
+source: support
+destination: engineering
+fields:
+  ticket_id:        {type: string, required: true, pattern: "^T-[0-9]{6}$"}
+  severity:         {type: enum, required: true, values: [low, medium, high, critical]}
+  affected_version: {type: string, max_len: 32, pattern: "^[0-9A-Za-z][0-9A-Za-z.+-]*$"}
+  error_signature:  {type: string, max_len: 200, scan: [secrets, pii]}
+  repro_steps:      {type: text, max_len: 4000, scan: [secrets, pii, injection], on_pii: redact, on_secret: block}  # pragma: allowlist secret
+  customer_tier:    {type: enum, values: [free, pro, enterprise]}
+forbidden: [customer_name, customer_email, customer_phone, raw_logs, attachments]
+on_unknown: drop      # campos no declarados: se descartan y se cuentan
+on_forbidden: block   # campos prohibidos: se bloquea el traspaso entero
+require_human_if: {severity: critical, any_finding: secrets}
