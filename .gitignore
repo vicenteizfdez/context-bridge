@@ -1,0 +1,37 @@
+# Secretos y claves (nunca al repo)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+keys/
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Datos locales y auditoría en ejecución
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+site/
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
